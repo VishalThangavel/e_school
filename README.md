@@ -4,6 +4,17 @@
 
 E-School 360 is a full-stack MERN (MongoDB, Express.js, React 18, Node.js) web platform that unifies digital learning, student & faculty administration, attendance tracking, academic performance analytics, and smart classroom IoT automation into one responsive application with Light & Dark themes.
 
+## Team Members & Roles
+
+| S.No | Name | Roll Number | Role & Responsibilities |
+| :--- | :--- | :--- | :--- |
+| 1 | **VISHAL T** | `7376251CS470` | **Lead Backend & Security Architect** – Express.js REST APIs, JWT/bcrypt authentication, RBAC authorization, and integration testing |
+| 2 | **SRI RANGANAATH S K** | `7376252AL226` | **Smart Classroom IoT & Real-Time Engineer** – MQTT broker integration, simulated gateway logic, and authenticated Socket.io events |
+| 3 | **Kaviyadharshini R** | `7376252AL152` | **Frontend Lead & UI/UX Designer** – React 18 architecture, Light/Dark theme system, responsive DashboardLayout, and reusable UI primitives |
+| 4 | **Mithun N B** | `7376251CS288` | **Database & Analytics Engineer** – MongoDB/Mongoose schema design, aggregation pipelines, attendance reporting, and Recharts visualizations |
+| 5 | **Lathika S** | `7376252IT225` | **Academic & Portal Workflow Developer** – Teacher & Student portals, assignment submission workflows, file upload handling, and Vitest suite |
+| 6 | **HARIS S** | `7376251EI116` | **Hardware Integration & DevOps Engineer** – Smart device telemetry (`DeviceEvent`), environment validation, Vite build optimization, and deployment |
+
 ## Key Features
 
 - **Role-Based Portals & Security (JWT + bcrypt):**
@@ -54,67 +65,3 @@ E-school/
 │   ├── .env.example
 │   └── vite.config.js   # Manual chunk splitting + Vite dev proxy
 └── README.md
-```
-
-## Setup & Installation
-
-### 1. Prerequisites
-- Node.js v18+
-- MongoDB Community Server or MongoDB Atlas (`MONGODB_URI`), or set `USE_IN_MEMORY_DB=true` in `backend/.env` for local evaluation without a MongoDB service.
-
-### 2. Backend Setup
-```bash
-cd backend
-npm install
-cp .env.example .env
-```
-Update `backend/.env`:
-- Set `JWT_SECRET` to a strong random string (required, min 32 chars in production).
-- Set `MONGODB_URI` (or `USE_IN_MEMORY_DB=true` for local testing).
-- Optionally set `MQTT_BROKER_URL` (e.g., `mqtt://broker.hivemq.com:1883`) to enable live hardware MQTT messaging; leave empty to run in simulated gateway mode.
-
-Start the backend:
-```bash
-npm run dev
-```
-
-### 3. Frontend Setup
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open `http://localhost:5173`.
-
-## Demo Credentials (Auto-Seeded in Dev/Test)
-
-Password for all seeded demo users: **`Password@123`**
-- **Admin:** `principal.verma@eschool360.edu`
-- **Teacher (Physics):** `priya.nair@eschool360.edu`
-- **Student (Grade 10-A):** `aarav.sharma@eschool360.edu`
-
-## Running Tests & Production Build
-
-- **Backend Integration & Security Tests:**
-  ```bash
-  cd backend
-  npm test
-  ```
-- **Frontend Interaction Tests (Vitest + Testing Library):**
-  ```bash
-  cd frontend
-  npm test
-  ```
-- **Frontend Production Build (Code-Split):**
-  ```bash
-  cd frontend
-  npm run build
-  ```
-
-## Production Deployment Checklist
-
-1. Set `NODE_ENV=production` in `backend/.env`.
-2. Set `USE_IN_MEMORY_DB=false` and point `MONGODB_URI` to your production MongoDB cluster.
-3. Generate a strong `JWT_SECRET` (`node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`).
-4. Set `CLIENT_URL` to your deployed frontend origin(s) (comma-separated if multiple).
-5. Build the frontend (`cd frontend && npm run build`) and serve `frontend/dist` behind Nginx/CDN or reverse proxy `/api` and `/socket.io` to the Node.js backend (`npm start`).
